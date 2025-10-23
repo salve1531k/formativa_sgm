@@ -152,6 +152,49 @@ graph TD
     - Se sim: Um token de autenticação (JWT) é gerado, armazenado no navegador do cliente, e o usuário é redirecionado para o dashboard, onde os dados são exibidos.
     - Se não: Uma mensagem de erro é exibida, e o usuário permanece na tela de login para tentar novamente.
 
+4. ### Diagrama ER (Entidade-Relacionamento)
+Este diagrama representa as entidades principais do sistema, seus atributos e os relacionamentos entre elas, baseado nos modelos de dados.
+
+```mermaid
+erDiagram
+    Usuario ||--o{ OrdemServico : "tecnicoId"
+    Equipamento ||--o{ OrdemServico : "EquipamentoId"
+
+    Usuario {
+        string _id
+        string username
+        string password
+        string tipo
+    }
+
+    Equipamento {
+        string _id
+        string modelo
+        string marca
+        string localizacao
+        string numSerie
+        string status
+    }
+
+    OrdemServico {
+        string _id
+        string titulo
+        string descricao
+        string tipoManutencao
+        string status
+        date dataSolictada
+        date dataFinalizacao
+        string tecnicoId
+        string EquipamentoId
+    }
+```
+
+#### Explicação:
+- **Usuario**: Representa os usuários do sistema (técnicos, gerentes, admins). Um usuário pode ser responsável por várias ordens de serviço como técnico.
+- **Equipamento**: Representa os equipamentos a serem mantidos. Um equipamento pode estar associado a várias ordens de serviço.
+- **OrdemServico**: Representa as ordens de serviço de manutenção. Cada ordem está associada a um técnico (tecnicoId) e a um equipamento (EquipamentoId).
+- Relacionamentos: Um-para-muitos (1:N) entre Usuario e OrdemServico, e entre Equipamento e OrdemServico.
+
 ## Análise de Risco
 
 # Matriz de Análise de Risco do Projeto SGM
